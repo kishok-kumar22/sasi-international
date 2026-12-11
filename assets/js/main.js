@@ -1001,100 +1001,92 @@ function initMegaMenu() {
   const roots = document.querySelectorAll('[data-mega-menu-root]');
   if (!roots.length) return;
 
-  const products = getProducts();
-  const milletItems = products.filter((p) => p.category === 'millet');
-  const powderItems = products.filter((p) => p.category === 'powder');
   const isHome = document.body.getAttribute('data-home-page') === 'true';
   const allProductsHref = isHome ? '#millet-products' : 'index.html#millet-products';
+  const whyMilletsHref = isHome ? '#why-millets' : 'index.html#why-millets';
 
   const megaHtml = `
-    <div class="sasio-mega-panel hidden xl:block absolute left-1/2 top-full pt-3 z-50 w-[min(920px,92vw)]" role="region" aria-label="Our Products Collections">
-      <div class="bg-white rounded-[26px] border border-[#EAE0D0] shadow-[0_24px_60px_rgba(30,22,12,0.16)] overflow-hidden p-6">
-        <div class="grid grid-cols-12 gap-5 items-stretch">
-          <!-- Collection 1: Millet Products -->
-          <div class="col-span-4 flex flex-col justify-between bg-[#FAF6EC]/60 rounded-2xl p-4 border border-[#EFE5D7]">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <a href="millet-products.html" class="font-display text-[18px] font-bold text-[#0B5D36] hover:underline">
-                  Millet Products
-                </a>
-                <span class="px-2.5 py-0.5 rounded-full bg-[#FDEFB8] text-[#946200] text-[10.5px] font-extrabold">
-                  ${milletItems.length} Items
-                </span>
-              </div>
-              <div class="space-y-2">
-                ${milletItems.map(renderMegaCollectionCard).join('')}
-              </div>
-            </div>
-            <a
-              href="millet-products.html"
-              class="mt-4 pt-3 border-t border-[#EAE0D0] flex items-center justify-between text-xs font-extrabold text-[#0B5D36] hover:text-[#B83E12] transition"
-            >
-              <span>Explore Millet Collection</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
+    <div class="sasio-mega-panel hidden xl:block" role="region" aria-label="Our Products Collections">
+      <div class="sasio-mega-layout">
+        <div class="sasio-mega-cols">
+          <!-- Row 1: 4 Category Columns -->
+          <div>
+            <a href="millet-products.html" class="sasio-mega-col-title">Millet Products</a>
+            <ul class="sasio-mega-list">
+              <li><button type="button" data-mega-quickview="millet-noodles" class="sasio-mega-link">Millet Noodles</button></li>
+              <li><button type="button" data-mega-quickview="millet-pancake-mix" class="sasio-mega-link">Millet Pancake Mix</button></li>
+              <li><a href="millet-products.html" class="sasio-mega-more">+ Shop all</a></li>
+            </ul>
           </div>
 
-          <!-- Collection 2: Organic Powders -->
-          <div class="col-span-4 flex flex-col justify-between bg-[#FAF6EC]/60 rounded-2xl p-4 border border-[#EFE5D7]">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <a href="organic-powders.html" class="font-display text-[18px] font-bold text-[#0B5D36] hover:underline">
-                  Organic Powders
-                </a>
-                <span class="px-2.5 py-0.5 rounded-full bg-[#EEF4D4] text-[#0B5D36] text-[10.5px] font-extrabold">
-                  ${powderItems.length} Items
-                </span>
-              </div>
-              <div class="space-y-2">
-                ${powderItems.map(renderMegaCollectionCard).join('')}
-              </div>
-            </div>
-            <a
-              href="organic-powders.html"
-              class="mt-4 pt-3 border-t border-[#EAE0D0] flex items-center justify-between text-xs font-extrabold text-[#0B5D36] hover:text-[#B83E12] transition"
-            >
-              <span>Explore Powder Collection</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
+          <div>
+            <a href="organic-powders.html" class="sasio-mega-col-title">Organic Powders</a>
+            <ul class="sasio-mega-list">
+              <li><button type="button" data-mega-quickview="moringa-powder" class="sasio-mega-link">Moringa Powder</button></li>
+              <li><button type="button" data-mega-quickview="banana-powder" class="sasio-mega-link">Banana Powder</button></li>
+              <li><a href="organic-powders.html" class="sasio-mega-more">+ Shop all</a></li>
+            </ul>
           </div>
 
-          <!-- Spotlight Column -->
-          <div class="col-span-4 rounded-2xl bg-gradient-to-br from-[#0B5D36] to-[#084427] text-white p-5 flex flex-col justify-between relative overflow-hidden">
-            <div class="relative z-10">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[#FDEFB8] text-[10.5px] font-extrabold uppercase tracking-wider">
-                SASIO Clean Pantry
-              </span>
-              <h4 class="font-display text-xl font-bold leading-snug mt-2.5">
-                Wholesome Millets &amp; Superfoods
-              </h4>
-              <p class="text-xs text-white/80 mt-2 leading-relaxed">
-                Zero maida, zero artificial colours, and batch lab-tested nutrition trusted by families &amp; global importers.
-              </p>
-              <div class="flex flex-wrap gap-1.5 mt-3">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/12 text-[10.5px] font-bold text-[#FDEFB8]">100% Natural</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/12 text-[10.5px] font-bold text-[#FDEFB8]">No Preservatives</span>
-              </div>
-            </div>
-            <div class="relative z-10 space-y-2 mt-4">
-              <a
-                href="${allProductsHref}"
-                data-mega-close-on-click
-                class="w-full bg-white hover:bg-[#FDEFB8] text-[#0B5D36] font-extrabold text-xs px-4 py-2.5 rounded-full flex items-center justify-between transition"
-              >
-                <span>Browse All Collections</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-              <button
-                type="button"
-                data-open-bulk
-                class="w-full bg-[#F28C18] hover:bg-[#D97A0F] text-white font-extrabold text-xs px-4 py-2.5 rounded-full flex items-center justify-between transition cursor-pointer"
-              >
-                <span>Export / Bulk Quote</span>
-                <span aria-hidden="true">&rarr;</span>
-              </button>
-            </div>
-            <div class="w-28 h-28 rounded-full bg-white/5 absolute -right-8 -bottom-8 pointer-events-none"></div>
+          <div>
+            <span class="sasio-mega-col-title">Pack Formats</span>
+            <ul class="sasio-mega-list">
+              <li><a href="${allProductsHref}" data-mega-close-on-click class="sasio-mega-link">Trial Packs (50 g &ndash; 100 g)</a></li>
+              <li><a href="${allProductsHref}" data-mega-close-on-click class="sasio-mega-link">Family Packs (250 g &ndash; 500 g)</a></li>
+              <li><a href="${allProductsHref}" data-mega-close-on-click class="sasio-mega-link">Value Packs (1 kg)</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <span class="sasio-mega-col-title">Clean-Label Promise</span>
+            <ul class="sasio-mega-list">
+              <li><a href="millet-products.html" class="sasio-mega-link">Zero Maida &amp; Non-Fried</a></li>
+              <li><a href="organic-powders.html" class="sasio-mega-link">No Preservatives</a></li>
+              <li><a href="${allProductsHref}" data-mega-close-on-click class="sasio-mega-link">Kids Friendly (3+ Years)</a></li>
+            </ul>
+          </div>
+
+          <!-- Row 2: 3 Brand & Export Columns -->
+          <div>
+            <a href="${whyMilletsHref}" data-mega-close-on-click class="sasio-mega-col-title">Why Ancient Millets</a>
+            <ul class="sasio-mega-list">
+              <li><a href="${whyMilletsHref}" data-mega-close-on-click class="sasio-mega-link">Gentle on Little Tummies</a></li>
+              <li><a href="${whyMilletsHref}" data-mega-close-on-click class="sasio-mega-link">Sustained Natural Energy</a></li>
+              <li><a href="${whyMilletsHref}" data-mega-close-on-click class="sasio-mega-link">Iron &amp; Calcium Rich</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <a href="about.html" class="sasio-mega-col-title">About SASIO</a>
+            <ul class="sasio-mega-list">
+              <li><a href="about.html" class="sasio-mega-link">Our Story &amp; Farm Network</a></li>
+              <li><a href="about.html" class="sasio-mega-link">FSSAI &amp; ISO 22000 Quality</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <a href="export.html" class="sasio-mega-col-title">Wholesale &amp; Exports</a>
+            <ul class="sasio-mega-list">
+              <li><a href="export.html" class="sasio-mega-link">Export &amp; Bulk Supply</a></li>
+              <li><a href="export.html" class="sasio-mega-link">Private Label Partnerships</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Photo-Backed Emerald CTA Card -->
+        <div class="sasio-mega-promo">
+          <img src="assets/images/why-millet-tummy.png" alt="SASIO Wholesome Millet Foods" class="sasio-mega-promo-bg" />
+          <div class="sasio-mega-promo-scrim" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <h4 class="font-display text-[22px] font-bold text-white leading-tight">
+              Wholesome Millet Foods
+            </h4>
+            <p class="text-[12.5px] text-white/85 mt-2 leading-relaxed">
+              Zero maida, no preservatives, kid-friendly nutrition &mdash; explore every SASIO pack.
+            </p>
+            <a href="${allProductsHref}" data-mega-close-on-click class="sasio-mega-cta">
+              Shop All Products
+            </a>
           </div>
         </div>
       </div>
@@ -1107,7 +1099,15 @@ function initMegaMenu() {
     if (!host || !trigger) return;
 
     host.innerHTML = megaHtml;
+    const panel = host.querySelector('.sasio-mega-panel');
     let closeTimer = null;
+
+    const syncMegaTop = () => {
+      const hdr = document.querySelector('header');
+      if (hdr && panel) {
+        panel.style.top = `${Math.round(hdr.getBoundingClientRect().bottom)}px`;
+      }
+    };
 
     const openMega = () => {
       if (closeTimer) {
@@ -1115,6 +1115,7 @@ function initMegaMenu() {
         closeTimer = null;
       }
       closeAllMegaMenus();
+      syncMegaTop();
       root.classList.add('is-mega-open');
       trigger.setAttribute('aria-expanded', 'true');
     };
@@ -1129,6 +1130,13 @@ function initMegaMenu() {
 
     root.addEventListener('mouseenter', openMega);
     root.addEventListener('mouseleave', scheduleCloseMega);
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (root.classList.contains('is-mega-open')) syncMegaTop();
+      },
+      { passive: true }
+    );
 
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1488,7 +1496,7 @@ function initMobileSideDrawer() {
     }
     if (e.target.closest('[data-mobile-drawer-bulk]')) {
       closeMobileMenu();
-      openBulkModal();
+      navigateToExportPage();
     }
   });
 }
@@ -1510,6 +1518,15 @@ function closeBulkModal() {
   } else {
     els.bulkModal?.classList.add('hidden');
   }
+}
+
+function navigateToExportPage() {
+  try {
+    sessionStorage.setItem('sasi_force_export_loader', '1');
+  } catch {
+    // Ignore storage errors
+  }
+  window.location.href = 'export.html';
 }
 
 /* ---------------------------
@@ -1731,9 +1748,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('search-open-btn')?.addEventListener('click', openSearchModal);
   document.getElementById('search-close-btn')?.addEventListener('click', closeSearchModal);
   document.getElementById('cart-open-btn')?.addEventListener('click', openCartDrawer);
-  document.getElementById('bulk-open-btn')?.addEventListener('click', openBulkModal);
-  document.getElementById('about-bulk-btn')?.addEventListener('click', openBulkModal);
-  document.getElementById('footer-bulk-btn')?.addEventListener('click', openBulkModal);
+  document.getElementById('bulk-open-btn')?.addEventListener('click', navigateToExportPage);
+  document.getElementById('about-bulk-btn')?.addEventListener('click', navigateToExportPage);
+  document.getElementById('footer-bulk-btn')?.addEventListener('click', navigateToExportPage);
   document.getElementById('quickview-close-btn')?.addEventListener('click', closeQuickView);
 
   // Mobile side drawer toggle
@@ -1844,7 +1861,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (e.target.closest('[data-open-bulk]')) {
-      openBulkModal();
+      navigateToExportPage();
+      return;
+    }
+
+    if (e.target.closest('a[href="export.html"]')) {
+      try {
+        sessionStorage.setItem('sasi_force_export_loader', '1');
+      } catch {
+        // Ignore storage errors
+      }
       return;
     }
 

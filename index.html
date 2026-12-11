@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211b" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211g" />
   <style id="sasio-preloader-styles">
     #sasio-preloader {
       display: none;
@@ -357,9 +357,14 @@
             sameOriginRef = new URL(document.referrer).origin === window.location.origin;
           } catch (err) {}
         }
-        // Show ONLY on initial landing load or explicit page refresh; skip internal navigation & back/forward
+        var forceHomeLoader = sessionStorage.getItem('sasio_force_home_loader') === '1';
+        if (forceHomeLoader) {
+          sessionStorage.removeItem('sasio_force_home_loader');
+        }
+        // Show ONLY on initial landing load, explicit page refresh, or returning from Export page
         var shouldShow =
           navType === 'reload' ||
+          forceHomeLoader ||
           (navType === 'navigate' && !alreadyInApp && !sameOriginRef);
 
         if (shouldShow) {
@@ -1476,6 +1481,6 @@
   <script src="assets/js/product-card.js?v=20261211"></script>
   <script src="assets/js/cart-drawer.js?v=20261211"></script>
   <script src="assets/js/enquiry-modal.js?v=20261211"></script>
-  <script src="assets/js/main.js?v=20261211b"></script>
+  <script src="assets/js/main.js?v=20261211i"></script>
 </body>
 </html>

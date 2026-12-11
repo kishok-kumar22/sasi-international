@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261204" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211" />
 </head>
 <body data-product-page="powder" class="bg-[#FDF8F1] text-[#3B1E0E] antialiased selection:bg-[#FDEFB8] selection:text-[#0B5D36]">
 
@@ -56,40 +56,47 @@
       <!-- Top-right Corporate Attribution Row -->
       <div class="pt-1.5 pb-0.5 flex justify-end items-center gap-2">
         <span class="text-[11px] text-neutral-500 font-semibold tracking-wide">A Brand from</span>
-        <svg class="w-7 h-5 shrink-0" viewBox="0 0 42 28" fill="none" aria-hidden="true">
-          <path d="M18.5 6.5C15.5 4.2 10.5 4.4 8.3 7.2C6.4 9.6 7.8 12.4 11.4 13.7L15.1 15C18.6 16.3 19.7 19 17.8 21.4C15.7 24.1 10.3 24.4 6.8 22" stroke="#1E1E1E" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M24 5.5H33M28.5 5.5V22.5M24 22.5H33" stroke="#C59B38" stroke-width="2.6" stroke-linecap="round" />
-          <circle cx="21" cy="14" r="1.4" fill="#C59B38" />
-        </svg>
-        <span class="h-4 w-px bg-neutral-300" aria-hidden="true"></span>
-        <span class="font-serif-brand text-[12px] sm:text-[13px] tracking-[0.08em] font-bold text-neutral-900">
-          SASI INTERNATIONAL
-        </span>
+        <img
+          src="assets/images/sasi-international-logo.png"
+          alt="Sasi International"
+          class="h-[22px] sm:h-[25px] w-auto object-contain shrink-0"
+        />
       </div>
 
       <!-- Main Navigation Row -->
       <div class="flex items-center justify-between pb-2.5 -mt-1">
-        <a href="index.html" class="relative z-50 shrink-0 -mb-5 lg:-mb-6 block group" aria-label="SASIO Home">
-          <img
-            src="assets/images/sasio-logo.png"
-            alt="SASIO Kids Millet Foods Logo"
-            class="h-[64px] sm:h-[72px] lg:h-[82px] w-auto object-contain sasio-logo-shadow transition-transform duration-300 group-hover:scale-[1.03]"
-          />
+        <a href="index.html" class="relative z-50 shrink-0 -mb-5 lg:-mb-6 inline-block group" aria-label="SASIO Home">
+          <span class="sasio-logo-wrap">
+            <img
+              src="assets/images/sasio-logo.png"
+              alt="SASIO Kids Millet Foods Logo"
+              class="h-[64px] sm:h-[72px] lg:h-[82px] w-auto object-contain sasio-logo-shadow transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+            <span class="sasio-tm" aria-hidden="true">TM</span>
+          </span>
         </a>
 
-        <!-- Center Navigation Links (Organic Powders Active Pill) -->
+        <!-- Center Navigation Links (Our Products Active Pill) -->
         <nav class="hidden xl:flex items-center gap-1 text-[14.5px] font-bold text-[#0B5D36]" aria-label="Primary Navigation">
           <a href="index.html" class="nav-pill-link px-3 py-1.5 rounded-full hover:bg-[#FDEFB8]/60 transition">
             Home
           </a>
           <span class="text-neutral-300 font-light mx-1 select-none" aria-hidden="true">|</span>
-          <a href="millet-products.html" class="nav-pill-link px-3 py-1.5 rounded-full hover:bg-[#FDEFB8]/60 transition">
-            Millet Products
-          </a>
-          <span class="text-neutral-300 font-light mx-1 select-none" aria-hidden="true">|</span>
-          <a href="organic-powders.html" aria-current="page" class="nav-pill-link bg-[#FDEFB8] text-[#0B5D36] px-4 py-1.5 rounded-full transition">
-            Organic Powders
-          </a>
+          <div class="relative py-2 -my-2" data-mega-menu-root>
+            <button
+              type="button"
+              data-mega-trigger
+              aria-expanded="false"
+              aria-haspopup="true"
+              class="nav-pill-link bg-[#FDEFB8] text-[#0B5D36] px-4 py-1.5 rounded-full transition inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>Our Products</span>
+              <svg data-mega-chevron class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div data-mega-panel-host></div>
+          </div>
           <span class="text-neutral-300 font-light mx-1 select-none" aria-hidden="true">|</span>
           <a href="index.html#why-millets" class="nav-pill-link px-3 py-1.5 rounded-full hover:bg-[#FDEFB8]/60 transition">
             Why Millets
@@ -165,8 +172,10 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden xl:hidden border-t border-[#EFE5D7] bg-white px-5 py-4 space-y-2 shadow-lg">
       <a href="index.html" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">Home</a>
-      <a href="millet-products.html" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">Millet Products</a>
-      <a href="organic-powders.html" aria-current="page" class="block px-4 py-2 rounded-full bg-[#FDEFB8] text-[#0B5D36] font-bold text-sm">Organic Powders</a>
+      <div data-mobile-products-group>
+        <a href="millet-products.html" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">Millet Products</a>
+        <a href="organic-powders.html" aria-current="page" class="block px-4 py-2 rounded-full bg-[#FDEFB8] text-[#0B5D36] font-bold text-sm">Organic Powders</a>
+      </div>
       <a href="index.html#why-millets" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">Why Millets</a>
       <a href="about.html" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">About Us</a>
       <a href="#contact" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">Contact</a>
@@ -501,11 +510,14 @@
     <div class="max-w-[1340px] mx-auto px-4 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
         <div class="md:col-span-5 space-y-4">
-          <div class="flex items-center gap-3">
-            <img src="assets/images/sasio-logo.png" alt="SASIO Logo" class="h-14 w-auto bg-white rounded-2xl px-2.5 py-1 shadow-sm" />
+          <div class="flex items-center gap-3.5">
+            <span class="sasio-logo-wrap shrink-0">
+              <img src="assets/images/sasio-logo.png" alt="SASIO Logo" class="h-14 w-auto bg-white rounded-2xl px-2.5 py-1 shadow-sm" />
+              <span class="sasio-tm sasio-tm-footer" aria-hidden="true">TM</span>
+            </span>
             <div>
               <span class="block text-[11px] uppercase tracking-wider text-[#FDEFB8] font-bold">A Brand From</span>
-              <span class="font-serif-brand text-sm tracking-widest font-bold text-white">SASI INTERNATIONAL</span>
+              <img src="assets/images/sasi-international-logo-light.png" alt="Sasi International" class="h-[22px] w-auto object-contain mt-0.5" />
             </div>
           </div>
           <p class="text-sm text-white/80 max-w-sm leading-relaxed">
@@ -677,9 +689,9 @@
 
   <div id="toast-container" aria-live="polite"></div>
 
-  <script src="assets/js/product-card.js?v=20261204"></script>
-  <script src="assets/js/cart-drawer.js?v=20261204"></script>
-  <script src="assets/js/enquiry-modal.js?v=20261204"></script>
-  <script src="assets/js/main.js?v=20261204"></script>
+  <script src="assets/js/product-card.js?v=20261211"></script>
+  <script src="assets/js/cart-drawer.js?v=20261211"></script>
+  <script src="assets/js/enquiry-modal.js?v=20261211"></script>
+  <script src="assets/js/main.js?v=20261211"></script>
 </body>
 </html>

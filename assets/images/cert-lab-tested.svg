@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="labBg" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="100%" stop-color="#EAF4DD" />
+    </linearGradient>
+    <linearGradient id="labLiquid" x1="42" y1="45" x2="78" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#228B4E" />
+      <stop offset="100%" stop-color="#F28C18" />
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#labBg)" stroke="#0B5D36" stroke-width="2.5" />
+  <circle cx="60" cy="60" r="49" stroke="#C59B38" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6" />
+  <!-- Flask Icon -->
+  <path d="M53 23H67" stroke="#0B5D36" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M55.5 23V35L42.5 55.5C40.6 58.5 42.8 62.5 46.4 62.5H73.6C77.2 62.5 79.4 58.5 77.5 55.5L64.5 35V23" stroke="#0B5D36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF" />
+  <path d="M46.5 52H73.5L76.3 56.4C77.4 58.2 76.1 60.5 73.9 60.5H46.1C43.9 60.5 42.6 58.2 43.7 56.4L46.5 52Z" fill="url(#labLiquid)" />
+  <circle cx="56" cy="48" r="2" fill="#228B4E" />
+  <circle cx="64" cy="45" r="1.6" fill="#F28C18" />
+  <!-- Verified Check Badge -->
+  <circle cx="79" cy="34" r="9.5" fill="#0B5D36" stroke="#FFFDF8" stroke-width="2" />
+  <polyline points="75 34.5 77.8 37.2 83.2 31.2" stroke="#FDEFB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Batch Lab Tested Label -->
+  <text x="60" y="77" text-anchor="middle" font-family="'Nunito', Arial, sans-serif" font-weight="900" font-size="10.5" letter-spacing="0.9" fill="#0B5D36">BATCH LAB</text>
+  <rect x="29" y="83" width="62" height="15" rx="7.5" fill="#F28C18" />
+  <text x="60" y="93.2" text-anchor="middle" font-family="'Nunito', Arial, sans-serif" font-weight="800" font-size="8" letter-spacing="1.2" fill="#FFFFFF">TESTED</text>
+</svg>

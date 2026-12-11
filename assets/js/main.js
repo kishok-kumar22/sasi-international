@@ -688,18 +688,11 @@ function upgradeAccordions(scope) {
   });
 }
 
-function initCategoryPage() {
-  const baseCat = document.body.getAttribute('data-product-page');
-  if (!baseCat) return;
-  state.categoryPage.baseCategory = baseCat;
+let accordionListenerBound = false;
+function initAccordionListener() {
+  if (accordionListenerBound) return;
+  accordionListenerBound = true;
 
-  buildMobileFilterModal();
-
-  const desktopSidebar = document.getElementById('desktop-filter-sidebar');
-  upgradeAccordions(desktopSidebar);
-  upgradeAccordions(document.getElementById('mobile-filter-modal'));
-
-  // Accordion toggles (works for both desktop sidebar and mobile popup)
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-accordion-toggle]');
     if (!btn) return;
@@ -722,6 +715,18 @@ function initCategoryPage() {
     btn.setAttribute('aria-expanded', String(willOpen));
     if (chevron) chevron.classList.toggle('rotate-180', willOpen);
   });
+}
+
+function initCategoryPage() {
+  const baseCat = document.body.getAttribute('data-product-page');
+  if (!baseCat) return;
+  state.categoryPage.baseCategory = baseCat;
+
+  buildMobileFilterModal();
+
+  const desktopSidebar = document.getElementById('desktop-filter-sidebar');
+  upgradeAccordions(desktopSidebar);
+  upgradeAccordions(document.getElementById('mobile-filter-modal'));
 
   // Desktop "All" checkbox behavior
   const allCatBox = desktopSidebar?.querySelector('[data-cat-all]');
@@ -956,17 +961,361 @@ function closeMobileMenu() {
   document.getElementById('mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
 }
 
+/* ---------------------------
+   OUR PRODUCTS HOVER MEGA MENU
+---------------------------- */
+function closeAllMegaMenus() {
+  document.querySelectorAll('[data-mega-menu-root]').forEach((root) => {
+    root.classList.remove('is-mega-open');
+    root.querySelector('[data-mega-trigger]')?.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function renderMegaCollectionCard(product) {
+  const defPack = product.packs[product.defaultPackIdx || 0] || product.packs[0];
+  return `
+    <button
+      type="button"
+      data-mega-quickview="${product.id}"
+      class="w-full flex items-center gap-3 p-2.5 rounded-2xl bg-[#FDF8F1]/70 hover:bg-[#EEF4D4]/65 border border-transparent hover:border-[#CFE29E] transition text-left cursor-pointer group"
+    >
+      <img
+        src="${product.image}"
+        alt="${product.name}"
+        class="w-12 h-12 rounded-xl object-contain bg-white p-1 border border-[#EFE5D7] shrink-0 transition-transform duration-300 group-hover:scale-105"
+      />
+      <div class="min-w-0 flex-1">
+        <span class="block font-display text-[15px] font-bold text-[#0B5D36] group-hover:text-[#084628] truncate">
+          ${product.name}
+        </span>
+        <span class="block text-[11.5px] font-semibold text-[#5C4B3E] truncate">
+          From ${formatINR(product.packs[0].price)} &bull; ${defPack.label}
+        </span>
+      </div>
+      <span class="text-[#0B5D36] text-xs font-extrabold opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition" aria-hidden="true">&rarr;</span>
+    </button>
+  `;
+}
+
+function initMegaMenu() {
+  const roots = document.querySelectorAll('[data-mega-menu-root]');
+  if (!roots.length) return;
+
+  const products = getProducts();
+  const milletItems = products.filter((p) => p.category === 'millet');
+  const powderItems = products.filter((p) => p.category === 'powder');
+  const isHome = document.body.getAttribute('data-home-page') === 'true';
+  const allProductsHref = isHome ? '#millet-products' : 'index.html#millet-products';
+
+  const megaHtml = `
+    <div class="sasio-mega-panel hidden xl:block absolute left-1/2 top-full pt-3 z-50 w-[min(920px,92vw)]" role="region" aria-label="Our Products Collections">
+      <div class="bg-white rounded-[26px] border border-[#EAE0D0] shadow-[0_24px_60px_rgba(30,22,12,0.16)] overflow-hidden p-6">
+        <div class="grid grid-cols-12 gap-5 items-stretch">
+          <!-- Collection 1: Millet Products -->
+          <div class="col-span-4 flex flex-col justify-between bg-[#FAF6EC]/60 rounded-2xl p-4 border border-[#EFE5D7]">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <a href="millet-products.html" class="font-display text-[18px] font-bold text-[#0B5D36] hover:underline">
+                  Millet Products
+                </a>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#FDEFB8] text-[#946200] text-[10.5px] font-extrabold">
+                  ${milletItems.length} Items
+                </span>
+              </div>
+              <div class="space-y-2">
+                ${milletItems.map(renderMegaCollectionCard).join('')}
+              </div>
+            </div>
+            <a
+              href="millet-products.html"
+              class="mt-4 pt-3 border-t border-[#EAE0D0] flex items-center justify-between text-xs font-extrabold text-[#0B5D36] hover:text-[#B83E12] transition"
+            >
+              <span>Explore Millet Collection</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Collection 2: Organic Powders -->
+          <div class="col-span-4 flex flex-col justify-between bg-[#FAF6EC]/60 rounded-2xl p-4 border border-[#EFE5D7]">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <a href="organic-powders.html" class="font-display text-[18px] font-bold text-[#0B5D36] hover:underline">
+                  Organic Powders
+                </a>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#EEF4D4] text-[#0B5D36] text-[10.5px] font-extrabold">
+                  ${powderItems.length} Items
+                </span>
+              </div>
+              <div class="space-y-2">
+                ${powderItems.map(renderMegaCollectionCard).join('')}
+              </div>
+            </div>
+            <a
+              href="organic-powders.html"
+              class="mt-4 pt-3 border-t border-[#EAE0D0] flex items-center justify-between text-xs font-extrabold text-[#0B5D36] hover:text-[#B83E12] transition"
+            >
+              <span>Explore Powder Collection</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Spotlight Column -->
+          <div class="col-span-4 rounded-2xl bg-gradient-to-br from-[#0B5D36] to-[#084427] text-white p-5 flex flex-col justify-between relative overflow-hidden">
+            <div class="relative z-10">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[#FDEFB8] text-[10.5px] font-extrabold uppercase tracking-wider">
+                SASIO Clean Pantry
+              </span>
+              <h4 class="font-display text-xl font-bold leading-snug mt-2.5">
+                Wholesome Millets &amp; Superfoods
+              </h4>
+              <p class="text-xs text-white/80 mt-2 leading-relaxed">
+                Zero maida, zero artificial colours, and batch lab-tested nutrition trusted by families &amp; global importers.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/12 text-[10.5px] font-bold text-[#FDEFB8]">100% Natural</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/12 text-[10.5px] font-bold text-[#FDEFB8]">No Preservatives</span>
+              </div>
+            </div>
+            <div class="relative z-10 space-y-2 mt-4">
+              <a
+                href="${allProductsHref}"
+                data-mega-close-on-click
+                class="w-full bg-white hover:bg-[#FDEFB8] text-[#0B5D36] font-extrabold text-xs px-4 py-2.5 rounded-full flex items-center justify-between transition"
+              >
+                <span>Browse All Collections</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <button
+                type="button"
+                data-open-bulk
+                class="w-full bg-[#F28C18] hover:bg-[#D97A0F] text-white font-extrabold text-xs px-4 py-2.5 rounded-full flex items-center justify-between transition cursor-pointer"
+              >
+                <span>Export / Bulk Quote</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+            <div class="w-28 h-28 rounded-full bg-white/5 absolute -right-8 -bottom-8 pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  roots.forEach((root) => {
+    const host = root.querySelector('[data-mega-panel-host]');
+    const trigger = root.querySelector('[data-mega-trigger]');
+    if (!host || !trigger) return;
+
+    host.innerHTML = megaHtml;
+    let closeTimer = null;
+
+    const openMega = () => {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      closeAllMegaMenus();
+      root.classList.add('is-mega-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    };
+
+    const scheduleCloseMega = () => {
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        root.classList.remove('is-mega-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }, 170);
+    };
+
+    root.addEventListener('mouseenter', openMega);
+    root.addEventListener('mouseleave', scheduleCloseMega);
+
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (root.classList.contains('is-mega-open')) {
+        closeAllMegaMenus();
+      } else {
+        openMega();
+      }
+    });
+
+    root.addEventListener('click', (e) => {
+      const qvBtn = e.target.closest('[data-mega-quickview]');
+      if (qvBtn) {
+        const pid = qvBtn.getAttribute('data-mega-quickview');
+        closeAllMegaMenus();
+        openQuickView(pid);
+        return;
+      }
+      if (e.target.closest('[data-mega-close-on-click]') || e.target.closest('[data-open-bulk]')) {
+        closeAllMegaMenus();
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-mega-menu-root]')) {
+      closeAllMegaMenus();
+    }
+  });
+}
+
+/* ---------------------------
+   WHY ANCIENT MILLETS SEAMLESS TIMER AUTO-SCROLL
+---------------------------- */
+function initWhyMilletsSlider() {
+  const track = document.getElementById('why-millets-track');
+  if (!track) return;
+
+  // Clone items once so loop wraps seamlessly with zero visual jump
+  if (track.dataset.loopCloned !== '1') {
+    const originals = [...track.querySelectorAll('article')];
+    originals.forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+    track.dataset.loopCloned = '1';
+  }
+
+  let isHovered = false;
+  let isHolding = false;
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+  let virtualScroll = track.scrollLeft || 0;
+
+  const isPaused = () => isHovered || isHolding;
+  const syncStateAttr = () => {
+    track.setAttribute('data-autoscroll-state', isPaused() ? 'paused' : 'running');
+  };
+
+  track.addEventListener('mouseenter', () => {
+    isHovered = true;
+    syncStateAttr();
+  });
+
+  track.addEventListener('mouseleave', () => {
+    isHovered = false;
+    isHolding = false;
+    virtualScroll = track.scrollLeft;
+    syncStateAttr();
+  });
+
+  track.addEventListener('pointerdown', (e) => {
+    isHolding = true;
+    dragStartX = e.pageX;
+    dragStartScroll = track.scrollLeft;
+    syncStateAttr();
+  });
+
+  track.addEventListener(
+    'touchstart',
+    () => {
+      isHolding = true;
+      syncStateAttr();
+    },
+    { passive: true }
+  );
+
+  track.addEventListener('pointermove', (e) => {
+    if (!isHolding) return;
+    const dx = e.pageX - dragStartX;
+    if (Math.abs(dx) > 4) {
+      track.scrollLeft = dragStartScroll - dx;
+      virtualScroll = track.scrollLeft;
+    }
+  });
+
+  const handleRelease = () => {
+    if (!isHolding) return;
+    isHolding = false;
+    virtualScroll = track.scrollLeft;
+    syncStateAttr();
+  };
+
+  window.addEventListener('pointerup', handleRelease);
+  window.addEventListener('pointercancel', handleRelease);
+  window.addEventListener('touchend', handleRelease, { passive: true });
+  window.addEventListener('touchcancel', handleRelease, { passive: true });
+
+  track.addEventListener('focusin', () => {
+    isHovered = true;
+    syncStateAttr();
+  });
+
+  track.addEventListener('focusout', () => {
+    isHovered = false;
+    virtualScroll = track.scrollLeft;
+    syncStateAttr();
+  });
+
+  if (prefersReducedMotion()) {
+    track.setAttribute('data-autoscroll-state', 'paused');
+    return;
+  }
+
+  syncStateAttr();
+  const SPEED_PX_PER_SEC = 44;
+  let lastTime = performance.now();
+
+  function tick(now) {
+    const dt = Math.min(50, Math.max(0, now - lastTime));
+    lastTime = now;
+
+    if (!isPaused()) {
+      const halfWidth = track.scrollWidth / 2;
+      if (halfWidth > 0) {
+        virtualScroll += (SPEED_PX_PER_SEC * dt) / 1000;
+        if (virtualScroll >= halfWidth) {
+          virtualScroll -= halfWidth;
+        }
+        track.scrollLeft = virtualScroll;
+      }
+    } else {
+      virtualScroll = track.scrollLeft;
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+}
+
 function initMobileSideDrawer() {
   const menu = els.mobileMenu;
   if (!menu) return;
 
-  const links = [...menu.querySelectorAll('a')].map((a) => ({
-    href: a.getAttribute('href') || '#',
-    text: a.textContent.trim(),
-    isActive:
-      a.getAttribute('aria-current') === 'page' ||
-      a.classList.contains('bg-[#FDEFB8]')
-  }));
+  const isHome = document.body.getAttribute('data-home-page') === 'true';
+  const allProductsHref = isHome ? '#millet-products' : 'index.html#millet-products';
+
+  const topNodes = [];
+  let itemIdx = 0;
+  [...menu.children].forEach((child) => {
+    if (child.tagName === 'A') {
+      topNodes.push({
+        type: 'link',
+        href: child.getAttribute('href') || '#',
+        text: child.textContent.trim(),
+        isActive:
+          child.getAttribute('aria-current') === 'page' ||
+          child.classList.contains('bg-[#FDEFB8]')
+      });
+    } else if (child.hasAttribute('data-mobile-products-group')) {
+      const subLinks = [...child.querySelectorAll('a')].map((a) => ({
+        href: a.getAttribute('href') || '#',
+        text: a.textContent.trim(),
+        isActive:
+          a.getAttribute('aria-current') === 'page' ||
+          a.classList.contains('bg-[#FDEFB8]')
+      }));
+      const hasActiveChild = subLinks.some((s) => s.isActive);
+      topNodes.push({
+        type: 'products-accordion',
+        hasActiveChild,
+        subLinks
+      });
+    }
+  });
 
   // Move out of sticky header so backdrop-blur stacking context never clips fixed overlay
   if (menu.parentElement !== document.body) {
@@ -979,19 +1328,65 @@ function initMobileSideDrawer() {
   menu.setAttribute('aria-modal', 'true');
   menu.setAttribute('aria-label', 'Mobile Navigation');
 
-  const navItemsHtml = links
-    .map((item, idx) => {
-      const cls = item.isActive
+  const navItemsHtml = topNodes
+    .map((node) => {
+      const currentIdx = itemIdx++;
+      if (node.type === 'products-accordion') {
+        const triggerCls = node.hasActiveChild
+          ? 'bg-[#FDEFB8] text-[#0B5D36] shadow-2xs'
+          : 'text-[#3B1E0E] hover:bg-white/90 hover:text-[#0B5D36]';
+        const subItemsHtml = [
+          ...node.subLinks,
+          { href: allProductsHref, text: 'All Products', isActive: false }
+        ]
+          .map((sub) => {
+            const subCls = sub.isActive
+              ? 'bg-[#EEF4D4] text-[#0B5D36] font-extrabold'
+              : 'text-[#4A3B30] hover:bg-white hover:text-[#0B5D36]';
+            return `
+              <a
+                href="${sub.href}"
+                ${sub.isActive ? 'aria-current="page"' : ''}
+                class="flex items-center justify-between px-4 py-2 rounded-xl text-[13.5px] font-bold transition ${subCls}"
+              >
+                <span>${sub.text}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            `;
+          })
+          .join('');
+
+        return `
+          <div style="--item-idx: ${currentIdx}" class="mobile-drawer-item">
+            <button
+              type="button"
+              data-accordion-toggle="mobile-nav-products-group"
+              aria-expanded="${node.hasActiveChild ? 'true' : 'false'}"
+              class="w-full flex items-center justify-between px-4 py-3 rounded-2xl font-bold text-[15px] transition cursor-pointer ${triggerCls}"
+            >
+              <span>Our Products</span>
+              <svg data-accordion-chevron class="w-4 h-4 opacity-70 shrink-0 transition-transform ${node.hasActiveChild ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="mobile-nav-products-group" class="${node.hasActiveChild ? '' : 'hidden '}mt-1.5 pl-3 pr-1 space-y-1">
+              ${subItemsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      const cls = node.isActive
         ? 'bg-[#FDEFB8] text-[#0B5D36] shadow-2xs'
         : 'text-[#3B1E0E] hover:bg-white/90 hover:text-[#0B5D36]';
       return `
         <a
-          href="${item.href}"
-          style="--item-idx: ${idx}"
-          ${item.isActive ? 'aria-current="page"' : ''}
+          href="${node.href}"
+          style="--item-idx: ${currentIdx}"
+          ${node.isActive ? 'aria-current="page"' : ''}
           class="mobile-drawer-item flex items-center justify-between px-4 py-3 rounded-2xl font-bold text-[15px] transition ${cls}"
         >
-          <span>${item.text}</span>
+          <span>${node.text}</span>
           <svg class="w-4 h-4 opacity-55 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
@@ -1003,11 +1398,14 @@ function initMobileSideDrawer() {
   menu.innerHTML = `
     <div id="mobile-nav-panel" class="sasio-drawer-right w-[85vw] max-w-[330px] h-full bg-[#FDF8F1] shadow-2xl border-l border-[#EFE5D7] flex flex-col overflow-hidden">
       <div class="px-5 py-4 bg-white border-b border-[#EFE5D7] flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <img src="assets/images/sasio-logo.png" alt="SASIO" class="h-10 w-auto sasio-logo-shadow shrink-0" />
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="sasio-logo-wrap shrink-0 mr-1">
+            <img src="assets/images/sasio-logo.png" alt="SASIO" class="h-10 w-auto sasio-logo-shadow shrink-0" />
+            <span class="sasio-tm sasio-tm-sm" aria-hidden="true">TM</span>
+          </span>
           <div class="min-w-0">
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-[#6E5C4F] truncate">A Brand from</span>
-            <span class="block font-serif-brand text-[11px] font-bold tracking-wide text-[#2A180D] truncate">SASI INTERNATIONAL</span>
+            <span class="block text-[9.5px] font-bold uppercase tracking-wider text-[#6E5C4F] truncate">A Brand from</span>
+            <img src="assets/images/sasi-international-logo.png" alt="Sasi International" class="h-4 w-auto object-contain mt-0.5" />
           </div>
         </div>
         <button
@@ -1056,7 +1454,7 @@ function initMobileSideDrawer() {
         <button
           type="button"
           data-mobile-drawer-bulk
-          style="--item-idx: ${links.length}"
+          style="--item-idx: ${itemIdx}"
           class="mobile-drawer-item w-full bg-[#0B5D36] hover:bg-[#084628] text-white font-bold text-sm px-5 py-3 rounded-full shadow-sm text-center transition cursor-pointer inline-flex items-center justify-center gap-1.5"
         >
           <span>Export / Bulk Inquiries</span>
@@ -1066,6 +1464,7 @@ function initMobileSideDrawer() {
     </div>
   `;
 
+  upgradeAccordions(menu);
   document.getElementById('mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
 
   menu.addEventListener('click', (e) => {
@@ -1317,10 +1716,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const initialFilter =
     paramFilter === 'millet' || paramFilter === 'powder' ? paramFilter : 'all';
 
+  initAccordionListener();
   initOverlayTransitions();
+  initMegaMenu();
   initMobileSideDrawer();
   renderHomeCatalog(initialFilter);
   initCategoryPage();
+  initWhyMilletsSlider();
   updateCartUI();
   initScrollTransitions();
   window.SasioEnquiryModal?.init((msg) => showToast(msg));
@@ -1612,6 +2014,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Escape closes modals/drawers
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      closeAllMegaMenus();
       closeMobileMenu();
       closeCartDrawer();
       closeSearchModal();

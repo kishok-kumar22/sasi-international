@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="isoRim" x1="16" y1="14" x2="104" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6C344" />
+      <stop offset="50%" stop-color="#D99B26" />
+      <stop offset="100%" stop-color="#B87A14" />
+    </linearGradient>
+    <linearGradient id="isoCore" x1="28" y1="24" x2="92" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E6D40" />
+      <stop offset="100%" stop-color="#074226" />
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="#FFFDF8" stroke="url(#isoRim)" stroke-width="3" />
+  <circle cx="60" cy="60" r="48" fill="url(#isoCore)" />
+  <circle cx="60" cy="60" r="43" stroke="#FDEFB8" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.55" />
+  <!-- Shield Accent Top -->
+  <path d="M51 27L60 22L69 27V34C69 40 60 44.5 60 44.5C60 44.5 51 40 51 34V27Z" fill="#FDEFB8" opacity="0.95" />
+  <polyline points="55.8 33 58.8 36 64.5 29.8" stroke="#0B5D36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- ISO 22000 Typography -->
+  <text x="60" y="61" text-anchor="middle" font-family="'Nunito', Arial, sans-serif" font-weight="900" font-size="13.5" letter-spacing="1.4" fill="#FDEFB8">ISO</text>
+  <text x="60" y="79" text-anchor="middle" font-family="'Nunito', Arial, sans-serif" font-weight="900" font-size="19" letter-spacing="0.8" fill="#FFFFFF">22000</text>
+  <!-- Bottom Tagline -->
+  <text x="60" y="92" text-anchor="middle" font-family="'Nunito', Arial, sans-serif" font-weight="800" font-size="7.2" letter-spacing="1" fill="#FDEFB8">FOOD SAFETY</text>
+</svg>

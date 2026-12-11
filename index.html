@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261204" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211b" />
   <style id="sasio-preloader-styles">
     #sasio-preloader {
       display: none;
@@ -147,14 +147,31 @@
       }
     }
 
-    .sasio-preloader-logo {
+    .sasio-preloader-logo-wrap {
       position: relative;
       z-index: 2;
+      display: inline-flex;
+      align-items: flex-start;
+      animation: preloaderLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sasio-preloader-logo {
       width: 118px;
       height: auto;
       object-fit: contain;
       filter: drop-shadow(0 3px 8px rgba(59, 30, 14, 0.14));
-      animation: preloaderLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sasio-preloader-tm {
+      position: absolute;
+      top: 4px;
+      right: -14px;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: #3B1E0E;
     }
 
     @keyframes preloaderFadeUp {
@@ -179,27 +196,15 @@
     .sasio-preloader-brand-row {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
     }
 
-    .sasio-preloader-si {
-      width: 24px;
-      height: 16px;
+    .sasio-preloader-si-logo {
+      height: 22px;
+      width: auto;
+      object-fit: contain;
       flex-shrink: 0;
-    }
-
-    .sasio-preloader-sep {
-      width: 1px;
-      height: 14px;
-      background: #D7CCB8;
-    }
-
-    .sasio-preloader-title {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      font-weight: 700;
-      color: #1E3B2B;
     }
 
     .sasio-preloader-sub {
@@ -320,8 +325,8 @@
       .sasio-preloader-logo {
         width: 128px;
       }
-      .sasio-preloader-title {
-        font-size: 14.5px;
+      .sasio-preloader-si-logo {
+        height: 25px;
       }
       .sasio-preloader-sub {
         font-size: 10.5px;
@@ -390,25 +395,28 @@
           <path d="M56 161C49 165 43 161 45 154C50 152 55 155 56 161Z" fill="#F28C18" />
         </svg>
 
-        <img
-          src="assets/images/sasio-logo.png"
-          alt="SASIO"
-          fetchpriority="high"
-          decoding="sync"
-          class="sasio-preloader-logo"
-        />
+        <span class="sasio-preloader-logo-wrap">
+          <img
+            src="assets/images/sasio-logo.png"
+            alt="SASIO"
+            fetchpriority="high"
+            decoding="sync"
+            class="sasio-preloader-logo"
+          />
+          <span class="sasio-preloader-tm" aria-hidden="true">TM</span>
+        </span>
       </div>
 
       <!-- Corporate Attribution Lockup -->
       <div class="sasio-preloader-copy">
         <div class="sasio-preloader-brand-row">
-          <svg class="sasio-preloader-si" viewBox="0 0 42 28" fill="none" aria-hidden="true">
-            <path d="M18.5 6.5C15.5 4.2 10.5 4.4 8.3 7.2C6.4 9.6 7.8 12.4 11.4 13.7L15.1 15C18.6 16.3 19.7 19 17.8 21.4C15.7 24.1 10.3 24.4 6.8 22" stroke="#1E1E1E" stroke-width="2.6" stroke-linecap="round" />
-            <path d="M24 5.5H33M28.5 5.5V22.5M24 22.5H33" stroke="#C59B38" stroke-width="2.6" stroke-linecap="round" />
-            <circle cx="21" cy="14" r="1.4" fill="#C59B38" />
-          </svg>
-          <span class="sasio-preloader-sep" aria-hidden="true"></span>
-          <span class="sasio-preloader-title">SASI INTERNATIONAL</span>
+          <img
+            src="assets/images/sasi-international-logo.png"
+            alt="Sasi International"
+            fetchpriority="high"
+            decoding="sync"
+            class="sasio-preloader-si-logo"
+          />
         </div>
         <span class="sasio-preloader-sub">WHOLESOME MILLETS &middot; PURE NUTRITION</span>
       </div>
@@ -499,27 +507,25 @@
       <!-- Top-right Corporate Attribution Row -->
       <div class="pt-1.5 pb-0.5 flex justify-end items-center gap-2">
         <span class="text-[11px] text-neutral-500 font-semibold tracking-wide">A Brand from</span>
-        <!-- Interlocking SI Monogram SVG -->
-        <svg class="w-7 h-5 shrink-0" viewBox="0 0 42 28" fill="none" aria-hidden="true">
-          <path d="M18.5 6.5C15.5 4.2 10.5 4.4 8.3 7.2C6.4 9.6 7.8 12.4 11.4 13.7L15.1 15C18.6 16.3 19.7 19 17.8 21.4C15.7 24.1 10.3 24.4 6.8 22" stroke="#1E1E1E" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M24 5.5H33M28.5 5.5V22.5M24 22.5H33" stroke="#C59B38" stroke-width="2.6" stroke-linecap="round" />
-          <circle cx="21" cy="14" r="1.4" fill="#C59B38" />
-        </svg>
-        <span class="h-4 w-px bg-neutral-300" aria-hidden="true"></span>
-        <span class="font-serif-brand text-[12px] sm:text-[13px] tracking-[0.08em] font-bold text-neutral-900">
-          SASI INTERNATIONAL
-        </span>
+        <img
+          src="assets/images/sasi-international-logo.png"
+          alt="Sasi International"
+          class="h-[22px] sm:h-[25px] w-auto object-contain shrink-0"
+        />
       </div>
 
       <!-- Main Navigation Row -->
       <div class="flex items-center justify-between pb-2.5 -mt-1">
         <!-- Brand Logo (subtle overhang onto hero like reference) -->
-        <a href="#home" class="relative z-50 shrink-0 -mb-5 lg:-mb-6 block group" aria-label="SASIO Home">
-          <img
-            src="assets/images/sasio-logo.png"
-            alt="SASIO Kids Millet Foods Logo"
-            class="h-[64px] sm:h-[72px] lg:h-[82px] w-auto object-contain sasio-logo-shadow transition-transform duration-300 group-hover:scale-[1.03]"
-          />
+        <a href="#home" class="relative z-50 shrink-0 -mb-5 lg:-mb-6 inline-block group" aria-label="SASIO Home">
+          <span class="sasio-logo-wrap">
+            <img
+              src="assets/images/sasio-logo.png"
+              alt="SASIO Kids Millet Foods Logo"
+              class="h-[64px] sm:h-[72px] lg:h-[82px] w-auto object-contain sasio-logo-shadow transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+            <span class="sasio-tm" aria-hidden="true">TM</span>
+          </span>
         </a>
 
         <!-- Center Navigation Links -->
@@ -530,19 +536,22 @@
           >
             Home
           </a>
-          <a
-            href="millet-products.html"
-            class="nav-pill-link px-3 py-1.5 rounded-full hover:bg-[#FDEFB8]/60 transition"
-          >
-            Millet Products
-          </a>
           <span class="text-neutral-300 font-light mx-1 select-none" aria-hidden="true">|</span>
-          <a
-            href="organic-powders.html"
-            class="nav-pill-link px-3 py-1.5 rounded-full hover:bg-[#FDEFB8]/60 transition"
-          >
-            Organic Powders
-          </a>
+          <div class="relative py-2 -my-2" data-mega-menu-root>
+            <button
+              type="button"
+              data-mega-trigger
+              aria-expanded="false"
+              aria-haspopup="true"
+              class="nav-pill-link px-3 py-1.5 rounded-full hover:bg-[#FDEFB8]/60 transition inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>Our Products</span>
+              <svg data-mega-chevron class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div data-mega-panel-host></div>
+          </div>
           <span class="text-neutral-300 font-light mx-1 select-none" aria-hidden="true">|</span>
           <a
             href="#why-millets"
@@ -631,8 +640,10 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden xl:hidden border-t border-[#EFE5D7] bg-white px-5 py-4 space-y-2 shadow-lg">
       <a href="#home" class="block px-4 py-2 rounded-full bg-[#FDEFB8] text-[#0B5D36] font-bold text-sm">Home</a>
-      <a href="millet-products.html" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">Millet Products</a>
-      <a href="organic-powders.html" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">Organic Powders</a>
+      <div data-mobile-products-group>
+        <a href="millet-products.html" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">Millet Products</a>
+        <a href="organic-powders.html" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">Organic Powders</a>
+      </div>
       <a href="#why-millets" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">Why Millets</a>
       <a href="about.html" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">About Us</a>
       <a href="#contact" class="block px-4 py-2 rounded-full text-[#0B5D36] font-bold text-sm hover:bg-[#FDF8F1]">Contact</a>
@@ -924,11 +935,11 @@
     </section>
 
     <!-- =========================================================
-         WHY MILLETS SECTION
+         WHY MILLETS SECTION (CONTENT IMAGES + TIMER AUTO-SCROLL)
     ========================================================== -->
     <section id="why-millets" class="py-14 lg:py-20 bg-[#FDF8F1]">
       <div class="max-w-[1340px] mx-auto px-4 lg:px-8">
-        <div data-reveal="fade-up" class="text-center max-w-2xl mx-auto mb-12">
+        <div data-reveal="fade-up" class="text-center max-w-2xl mx-auto mb-10">
           <span class="inline-block text-xs font-extrabold uppercase tracking-[0.1em] text-[#B83E12] bg-[#FEEBD6] px-3.5 py-1 rounded-full mb-3">
             Why Ancient Millets?
           </span>
@@ -940,56 +951,194 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div data-reveal="fade-up" style="--reveal-delay: 0ms" class="bg-white rounded-[22px] p-6 border border-[#EFE5D7] shadow-xs hover:shadow-md hover:-translate-y-1 transition duration-300">
-            <div class="w-12 h-12 rounded-2xl bg-[#EEF4D4] text-[#0B5D36] flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-            </div>
-            <h3 class="font-display text-xl font-bold text-[#3B1E0E]">Sustained Energy</h3>
-            <p class="text-sm text-[#5C4B3E] mt-2 leading-relaxed">
-              Slow-release complex carbohydrates keep kids fueled through school and playtime without sugar crashes.
-            </p>
-          </div>
+        <!-- Seamless Timer Auto-Scroll Container (hover or hold to pause, release to resume) -->
+        <div class="relative">
+          <div class="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#FDF8F1] to-transparent z-10" aria-hidden="true"></div>
+          <div class="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#FDF8F1] to-transparent z-10" aria-hidden="true"></div>
 
-          <div data-reveal="fade-up" style="--reveal-delay: 90ms" class="bg-white rounded-[22px] p-6 border border-[#EFE5D7] shadow-xs hover:shadow-md hover:-translate-y-1 transition duration-300">
-            <div class="w-12 h-12 rounded-2xl bg-[#FEEBD6] text-[#B83E12] flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <h3 class="font-display text-xl font-bold text-[#3B1E0E]">Rich in Iron &amp; Fibre</h3>
-            <p class="text-sm text-[#5C4B3E] mt-2 leading-relaxed">
-              Naturally abundant in iron, calcium, and prebiotic dietary fibre to build strong bones and immunity.
-            </p>
-          </div>
+          <div
+            id="why-millets-track"
+            data-reveal="fade-up"
+            style="--reveal-delay: 120ms"
+            class="flex gap-5 overflow-x-auto millet-hscroll-hidden py-2 select-none cursor-grab active:cursor-grabbing"
+          >
+            <!-- Card 1 -->
+            <article class="shrink-0 w-[82vw] sm:w-[325px] lg:w-[345px] bg-white rounded-[24px] border border-[#EFE5D7] shadow-[0_8px_24px_rgba(59,30,14,0.06)] hover:shadow-[0_16px_34px_rgba(11,93,54,0.12)] hover:-translate-y-1 transition duration-300 overflow-hidden flex flex-col group">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#FAF6EC]">
+                <img
+                  src="assets/images/why-millet-energy.png"
+                  alt="Happy child enjoying a warm bowl of golden SASIO millet noodles"
+                  loading="lazy"
+                  draggable="false"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[#0B5D36] text-[11px] font-extrabold shadow-xs">
+                  Active Playtime
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-[#EEF4D4] text-[#0B5D36] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </span>
+                  <h3 class="font-display text-xl font-bold text-[#3B1E0E]">Sustained Energy</h3>
+                </div>
+                <p class="text-[13.5px] text-[#5C4B3E] leading-relaxed">
+                  Slow-release complex carbohydrates keep kids fueled through school and playtime without sugar crashes.
+                </p>
+              </div>
+            </article>
 
-          <div data-reveal="fade-up" style="--reveal-delay: 180ms" class="bg-white rounded-[22px] p-6 border border-[#EFE5D7] shadow-xs hover:shadow-md hover:-translate-y-1 transition duration-300">
-            <div class="w-12 h-12 rounded-2xl bg-[#EEF4D4] text-[#0B5D36] flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
-                <line x1="9" y1="9" x2="9.01" y2="9"></line>
-                <line x1="15" y1="9" x2="15.01" y2="9"></line>
-              </svg>
-            </div>
-            <h3 class="font-display text-xl font-bold text-[#3B1E0E]">Gentle on Tummies</h3>
-            <p class="text-sm text-[#5C4B3E] mt-2 leading-relaxed">
-              100% free of refined white flour (maida) and synthetic preservatives, making every bite light and easy to digest.
-            </p>
-          </div>
+            <!-- Card 2 -->
+            <article class="shrink-0 w-[82vw] sm:w-[325px] lg:w-[345px] bg-white rounded-[24px] border border-[#EFE5D7] shadow-[0_8px_24px_rgba(59,30,14,0.06)] hover:shadow-[0_16px_34px_rgba(11,93,54,0.12)] hover:-translate-y-1 transition duration-300 overflow-hidden flex flex-col group">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#FAF6EC]">
+                <img
+                  src="assets/images/why-millet-iron.png"
+                  alt="Wooden bowls of finger millet, pearl millet, foxtail millet and fresh green moringa leaves"
+                  loading="lazy"
+                  draggable="false"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[#B83E12] text-[11px] font-extrabold shadow-xs">
+                  Mineral Dense
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-[#FEEBD6] text-[#B83E12] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                  </span>
+                  <h3 class="font-display text-xl font-bold text-[#3B1E0E]">Rich in Iron &amp; Fibre</h3>
+                </div>
+                <p class="text-[13.5px] text-[#5C4B3E] leading-relaxed">
+                  Naturally abundant in iron, calcium, and prebiotic dietary fibre to build strong bones and daily immunity.
+                </p>
+              </div>
+            </article>
 
-          <div data-reveal="fade-up" style="--reveal-delay: 270ms" class="bg-white rounded-[22px] p-6 border border-[#EFE5D7] shadow-xs hover:shadow-md hover:-translate-y-1 transition duration-300">
-            <div class="w-12 h-12 rounded-2xl bg-[#FDEFB8] text-[#946200] flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-              </svg>
-            </div>
-            <h3 class="font-display text-xl font-bold text-[#3B1E0E]">Kid-Tested Flavour</h3>
-            <p class="text-sm text-[#5C4B3E] mt-2 leading-relaxed">
-              Developed with chefs and moms so picky eaters enjoy fluffy pancakes and slurpy noodles at first bite.
-            </p>
+            <!-- Card 3 -->
+            <article class="shrink-0 w-[82vw] sm:w-[325px] lg:w-[345px] bg-white rounded-[24px] border border-[#EFE5D7] shadow-[0_8px_24px_rgba(59,30,14,0.06)] hover:shadow-[0_16px_34px_rgba(11,93,54,0.12)] hover:-translate-y-1 transition duration-300 overflow-hidden flex flex-col group">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#FAF6EC]">
+                <img
+                  src="assets/images/why-millet-tummy.png"
+                  alt="Light non-fried millet noodles tossed with diced carrots and green peas"
+                  loading="lazy"
+                  draggable="false"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[#0B5D36] text-[11px] font-extrabold shadow-xs">
+                  Zero Maida
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-[#EEF4D4] text-[#0B5D36] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                      <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                      <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                    </svg>
+                  </span>
+                  <h3 class="font-display text-xl font-bold text-[#3B1E0E]">Gentle on Tummies</h3>
+                </div>
+                <p class="text-[13.5px] text-[#5C4B3E] leading-relaxed">
+                  100% free of refined white flour (maida) and synthetic preservatives, making every bite light and easy to digest.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="shrink-0 w-[82vw] sm:w-[325px] lg:w-[345px] bg-white rounded-[24px] border border-[#EFE5D7] shadow-[0_8px_24px_rgba(59,30,14,0.06)] hover:shadow-[0_16px_34px_rgba(11,93,54,0.12)] hover:-translate-y-1 transition duration-300 overflow-hidden flex flex-col group">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#FAF6EC]">
+                <img
+                  src="assets/images/why-millet-flavour.png"
+                  alt="Fluffy golden millet pancakes stacked with fresh berries and natural honey"
+                  loading="lazy"
+                  draggable="false"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[#946200] text-[11px] font-extrabold shadow-xs">
+                  Chef Crafted
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-[#FDEFB8] text-[#946200] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                    </svg>
+                  </span>
+                  <h3 class="font-display text-xl font-bold text-[#3B1E0E]">Kid-Tested Flavour</h3>
+                </div>
+                <p class="text-[13.5px] text-[#5C4B3E] leading-relaxed">
+                  Developed with chefs and moms so picky eaters enjoy fluffy pancakes and slurpy noodles from the first bite.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="shrink-0 w-[82vw] sm:w-[325px] lg:w-[345px] bg-white rounded-[24px] border border-[#EFE5D7] shadow-[0_8px_24px_rgba(59,30,14,0.06)] hover:shadow-[0_16px_34px_rgba(11,93,54,0.12)] hover:-translate-y-1 transition duration-300 overflow-hidden flex flex-col group">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#FAF6EC]">
+                <img
+                  src="assets/images/why-millet-immunity.png"
+                  alt="Organic moringa leaf powder surrounded by fresh green leaves, banana slices and millet grains"
+                  loading="lazy"
+                  draggable="false"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[#0B5D36] text-[11px] font-extrabold shadow-xs">
+                  Plant Botanicals
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-[#EEF4D4] text-[#0B5D36] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"></path>
+                    </svg>
+                  </span>
+                  <h3 class="font-display text-xl font-bold text-[#3B1E0E]">Pure Botanical Boost</h3>
+                </div>
+                <p class="text-[13.5px] text-[#5C4B3E] leading-relaxed">
+                  Shade-dried moringa and raw green banana powders add clean plant antioxidants and everyday gut nourishment.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="shrink-0 w-[82vw] sm:w-[325px] lg:w-[345px] bg-white rounded-[24px] border border-[#EFE5D7] shadow-[0_8px_24px_rgba(59,30,14,0.06)] hover:shadow-[0_16px_34px_rgba(11,93,54,0.12)] hover:-translate-y-1 transition duration-300 overflow-hidden flex flex-col group">
+              <div class="relative aspect-[16/10] overflow-hidden bg-[#FAF6EC]">
+                <img
+                  src="assets/images/why-millet-farming.png"
+                  alt="Sunlit Indian farm field growing sustainable ancient millet crops"
+                  loading="lazy"
+                  draggable="false"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[#946200] text-[11px] font-extrabold shadow-xs">
+                  Farm Traceable
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex items-center gap-2.5 mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-[#FDEFB8] text-[#946200] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"></path>
+                    </svg>
+                  </span>
+                  <h3 class="font-display text-xl font-bold text-[#3B1E0E]">Sustainable Heritage</h3>
+                </div>
+                <p class="text-[13.5px] text-[#5C4B3E] leading-relaxed">
+                  Climate-resilient ancient millets need far less water while empowering small-scale Indian farming communities.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -1002,9 +1151,9 @@
       <div class="max-w-[1340px] mx-auto px-4 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div data-reveal="fade-right" class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 bg-[#FDEFB8] text-[#0B5D36] px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider">
-              <span>A Brand from</span>
-              <span class="font-serif-brand">Sasi International</span>
+            <div class="inline-flex items-center gap-2.5 bg-[#FDEFB8]/70 border border-[#F0DF9B] px-4 py-1.5 rounded-full">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0B5D36]">A Brand from</span>
+              <img src="assets/images/sasi-international-logo.png" alt="Sasi International" class="h-4 sm:h-[18px] w-auto object-contain" />
             </div>
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#3B1E0E] leading-tight">
               From Trusted Farms to Happy Family Tables Worldwide
@@ -1026,6 +1175,35 @@
                 <span class="text-[11px] sm:text-xs font-bold text-[#5C4B3E]">Export Ready Supply</span>
               </div>
             </div>
+
+            <!-- 4 Official Compliance & Quality Certification Badges -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+              <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-[#FAF6EC] border border-[#EAE0D0]">
+                <span class="w-12 h-11 rounded-xl bg-white border border-[#EFE5D7] p-1 flex items-center justify-center shadow-2xs shrink-0">
+                  <img src="assets/images/cert-fssai.png" alt="Official FSSAI Logo" class="max-w-full max-h-full object-contain" />
+                </span>
+                <span class="text-[11px] font-extrabold text-[#1E3B2B] leading-tight">&#10003; FSSAI Compliant</span>
+              </div>
+              <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-[#FAF6EC] border border-[#EAE0D0]">
+                <span class="w-12 h-11 rounded-xl bg-white border border-[#EFE5D7] p-1 flex items-center justify-center shadow-2xs shrink-0">
+                  <img src="assets/images/cert-iso22000.png" alt="ISO 22000 Food Safety Certification Logo" class="max-w-full max-h-full object-contain" />
+                </span>
+                <span class="text-[11px] font-extrabold text-[#1E3B2B] leading-tight">&#10003; ISO 22000 Food Safety</span>
+              </div>
+              <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-[#FAF6EC] border border-[#EAE0D0]">
+                <span class="w-12 h-11 rounded-xl bg-white border border-[#EFE5D7] p-1 flex items-center justify-center shadow-2xs shrink-0">
+                  <img src="assets/images/cert-apeda.png" alt="Official APEDA Government of India Logo" class="max-w-full max-h-full object-contain" />
+                </span>
+                <span class="text-[11px] font-extrabold text-[#1E3B2B] leading-tight">&#10003; APEDA Registered</span>
+              </div>
+              <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-[#FAF6EC] border border-[#EAE0D0]">
+                <span class="w-12 h-11 rounded-xl bg-white border border-[#EFE5D7] p-1 flex items-center justify-center shadow-2xs shrink-0">
+                  <img src="assets/images/cert-lab-tested.png" alt="Official NABL Accredited Batch Lab Tested Logo" class="max-w-full max-h-full object-contain" />
+                </span>
+                <span class="text-[11px] font-extrabold text-[#1E3B2B] leading-tight">&#10003; Batch Lab Tested</span>
+              </div>
+            </div>
+
             <div class="pt-1">
               <a
                 href="about.html"
@@ -1074,11 +1252,14 @@
     <div class="max-w-[1340px] mx-auto px-4 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
         <div data-reveal="fade-up" style="--reveal-delay: 0ms" class="md:col-span-5 space-y-4">
-          <div class="flex items-center gap-3">
-            <img src="assets/images/sasio-logo.png" alt="SASIO Logo" class="h-14 w-auto bg-white rounded-2xl px-2.5 py-1 shadow-sm" />
+          <div class="flex items-center gap-3.5">
+            <span class="sasio-logo-wrap shrink-0">
+              <img src="assets/images/sasio-logo.png" alt="SASIO Logo" class="h-14 w-auto bg-white rounded-2xl px-2.5 py-1 shadow-sm" />
+              <span class="sasio-tm sasio-tm-footer" aria-hidden="true">TM</span>
+            </span>
             <div>
               <span class="block text-[11px] uppercase tracking-wider text-[#FDEFB8] font-bold">A Brand From</span>
-              <span class="font-serif-brand text-sm tracking-widest font-bold text-white">SASI INTERNATIONAL</span>
+              <img src="assets/images/sasi-international-logo-light.png" alt="Sasi International" class="h-[22px] w-auto object-contain mt-0.5" />
             </div>
           </div>
           <p class="text-sm text-white/80 max-w-sm leading-relaxed">
@@ -1292,9 +1473,9 @@
   <!-- Floating Toast Container -->
   <div id="toast-container" aria-live="polite"></div>
 
-  <script src="assets/js/product-card.js?v=20261204"></script>
-  <script src="assets/js/cart-drawer.js?v=20261204"></script>
-  <script src="assets/js/enquiry-modal.js?v=20261204"></script>
-  <script src="assets/js/main.js?v=20261204"></script>
+  <script src="assets/js/product-card.js?v=20261211"></script>
+  <script src="assets/js/cart-drawer.js?v=20261211"></script>
+  <script src="assets/js/enquiry-modal.js?v=20261211"></script>
+  <script src="assets/js/main.js?v=20261211b"></script>
 </body>
 </html>

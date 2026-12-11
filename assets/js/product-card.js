@@ -200,81 +200,86 @@
       <article
         data-product-card="${product.id}"
         data-selected-pack="${selectedPackIdx}"
-        class="bg-white rounded-[22px] border border-[#EAE2D6] shadow-[0_6px_22px_rgba(59,30,14,0.05)] hover:shadow-[0_12px_28px_rgba(11,93,54,0.10)] transition duration-300 p-3.5 sm:p-5 flex flex-col justify-between relative"
+        class="sasio-product-card h-full"
       >
-        <!-- Top-right Wishlist Heart Button -->
-        <button
-          type="button"
-          data-wishlist-toggle="${product.id}"
-          aria-label="Toggle wishlist for ${product.name}"
-          aria-pressed="${isWishlisted}"
-          class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full border flex items-center justify-center transition cursor-pointer z-10 ${heartColor}"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${heartFill}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6.2a5 5 0 0 1 7.5 6.4Z"></path>
-          </svg>
-        </button>
-
-        <!-- Upper 12-col Visual + Details Split -->
-        <div class="grid grid-cols-12 gap-3 sm:gap-4 items-center">
-          <div class="col-span-5 flex items-center justify-center">
+        <div class="sasio-product-card-inner">
+          <div class="sasio-product-card-glow" aria-hidden="true"></div>
+          <div class="sasio-product-card-surface bg-white rounded-[22px] border border-[#EAE2D6] shadow-[0_6px_22px_rgba(59,30,14,0.05)] p-3.5 sm:p-5 flex flex-col justify-between relative">
+            <!-- Top-right Wishlist Heart Button -->
             <button
               type="button"
-              data-quickview="${product.id}"
-              aria-label="View details for ${product.name}"
-              class="w-full flex items-center justify-center cursor-pointer group focus:outline-none"
+              data-wishlist-toggle="${product.id}"
+              aria-label="Toggle wishlist for ${product.name}"
+              aria-pressed="${isWishlisted}"
+              class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full border flex items-center justify-center transition cursor-pointer z-10 ${heartColor}"
             >
-              <img
-                src="${product.image}"
-                alt="${product.name}"
-                class="w-full max-w-[185px] h-[138px] sm:h-[180px] object-contain transition-transform duration-300 group-hover:scale-[1.04]"
-              />
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${heartFill}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6.2a5 5 0 0 1 7.5 6.4Z"></path>
+              </svg>
             </button>
-          </div>
 
-          <div class="col-span-7 pr-5">
-            <h3 class="font-display text-[18.5px] sm:text-[22px] leading-tight font-bold text-[#0B5D36]">
-              <button type="button" data-quickview="${product.id}" class="text-left hover:underline cursor-pointer">
-                ${product.name}
+            <!-- Upper 12-col Visual + Details Split -->
+            <div class="grid grid-cols-12 gap-3 sm:gap-4 items-center">
+              <div class="col-span-5 flex items-center justify-center">
+                <button
+                  type="button"
+                  data-quickview="${product.id}"
+                  aria-label="View details for ${product.name}"
+                  class="w-full flex items-center justify-center cursor-pointer group focus:outline-none"
+                >
+                  <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    class="sasio-product-img w-full max-w-[185px] h-[138px] sm:h-[180px] object-contain"
+                  />
+                </button>
+              </div>
+
+              <div class="col-span-7 pr-5">
+                <h3 class="font-display text-[18.5px] sm:text-[22px] leading-tight font-bold text-[#0B5D36]">
+                  <button type="button" data-quickview="${product.id}" class="text-left hover:underline cursor-pointer">
+                    ${product.name}
+                  </button>
+                </h3>
+                <p class="text-[12.5px] leading-[1.38] font-semibold text-[#5C4E43] mt-1 mb-3">
+                  ${product.shortDesc}
+                </p>
+                <ul class="space-y-1.5">
+                  ${featuresHtml}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Pack Size Row -->
+            <div class="mt-4 pt-3.5 border-t border-[#F2ECE1] flex flex-wrap items-center gap-2">
+              <span class="text-[12px] font-bold text-[#6E5C4F] mr-0.5">Pack Size:</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${packButtonsHtml}
+              </div>
+            </div>
+
+            <!-- Bottom Price & Add to Cart Row -->
+            <div class="mt-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-1.5">
+                <span data-card-price class="font-sans text-[20px] sm:text-[23px] font-extrabold text-[#1E1A16] tracking-tight">
+                  ${formatINR(activePack.price)}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                data-card-add="${product.id}"
+                class="bg-[#0B5D36] hover:bg-[#084628] text-white font-bold text-[12.5px] sm:text-[13px] px-4 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-xs transition cursor-pointer inline-flex items-center gap-2"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="20" r="1.5"></circle>
+                  <circle cx="18" cy="20" r="1.5"></circle>
+                  <path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.4-1.1l1.7-7.3H6.5"></path>
+                </svg>
+                <span>Add to Cart</span>
               </button>
-            </h3>
-            <p class="text-[12.5px] leading-[1.38] font-semibold text-[#5C4E43] mt-1 mb-3">
-              ${product.shortDesc}
-            </p>
-            <ul class="space-y-1.5">
-              ${featuresHtml}
-            </ul>
+            </div>
           </div>
-        </div>
-
-        <!-- Pack Size Row -->
-        <div class="mt-4 pt-3.5 border-t border-[#F2ECE1] flex flex-wrap items-center gap-2">
-          <span class="text-[12px] font-bold text-[#6E5C4F] mr-0.5">Pack Size:</span>
-          <div class="flex flex-wrap items-center gap-1.5">
-            ${packButtonsHtml}
-          </div>
-        </div>
-
-        <!-- Bottom Price & Add to Cart Row -->
-        <div class="mt-3.5 flex items-center justify-between gap-3">
-          <div class="flex items-baseline gap-1.5">
-            <span data-card-price class="font-sans text-[20px] sm:text-[23px] font-extrabold text-[#1E1A16] tracking-tight">
-              ${formatINR(activePack.price)}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            data-card-add="${product.id}"
-            class="bg-[#0B5D36] hover:bg-[#084628] text-white font-bold text-[12.5px] sm:text-[13px] px-4 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-xs transition cursor-pointer inline-flex items-center gap-2"
-          >
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="9" cy="20" r="1.5"></circle>
-              <circle cx="18" cy="20" r="1.5"></circle>
-              <path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.4-1.1l1.7-7.3H6.5"></path>
-            </svg>
-            <span>Add to Cart</span>
-          </button>
         </div>
       </article>
     `;

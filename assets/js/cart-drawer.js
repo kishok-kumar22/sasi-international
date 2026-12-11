@@ -175,11 +175,14 @@
     return `
       <div class="bg-gradient-to-r from-[#FDF8F1] via-white to-[#EEF4D4]/60 border-b border-[#EAE0D0] px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <img
-            src="assets/images/sasio-logo.png"
-            alt="SASIO"
-            class="h-9 sm:h-11 w-auto object-contain sasio-logo-shadow shrink-0"
-          />
+          <span class="sasio-logo-wrap shrink-0 mr-1.5">
+            <img
+              src="assets/images/sasio-logo.png"
+              alt="SASIO"
+              class="h-9 sm:h-11 w-auto object-contain sasio-logo-shadow shrink-0"
+            />
+            <span class="sasio-tm sasio-tm-sm" aria-hidden="true">TM</span>
+          </span>
           <span class="hidden sm:block h-8 w-px bg-[#DFD4C4] shrink-0" aria-hidden="true"></span>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 sm:gap-2">
@@ -190,15 +193,13 @@
                 ${totalQty} ${itemWord}
               </span>
             </div>
-            <div class="flex items-center gap-1 sm:gap-1.5 mt-1 whitespace-nowrap">
+            <div class="flex items-center gap-1.5 mt-1 whitespace-nowrap">
               <span class="text-[9px] sm:text-[10px] text-[#7C6A5C] font-semibold">A Brand from</span>
-              <svg class="w-3.5 h-2.5 sm:w-4 sm:h-3 shrink-0" viewBox="0 0 42 28" fill="none" aria-hidden="true">
-                <path d="M18.5 6.5C15.5 4.2 10.5 4.4 8.3 7.2C6.4 9.6 7.8 12.4 11.4 13.7L15.1 15C18.6 16.3 19.7 19 17.8 21.4C15.7 24.1 10.3 24.4 6.8 22" stroke="#1E1E1E" stroke-width="2.8" stroke-linecap="round" />
-                <path d="M24 5.5H33M28.5 5.5V22.5M24 22.5H33" stroke="#C59B38" stroke-width="2.8" stroke-linecap="round" />
-              </svg>
-              <span class="font-serif-brand text-[8.5px] sm:text-[9.5px] tracking-[0.05em] sm:tracking-[0.08em] font-bold text-[#3B1E0E]">
-                SASI INTERNATIONAL
-              </span>
+              <img
+                src="assets/images/sasi-international-logo.png"
+                alt="Sasi International"
+                class="h-3.5 sm:h-4 w-auto object-contain shrink-0"
+              />
             </div>
           </div>
         </div>

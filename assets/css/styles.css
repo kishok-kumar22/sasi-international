@@ -1,0 +1,452 @@
+/* SASIO — A Brand from Sasi International
+   Custom design system utilities & micro-interactions */
+
+:root {
+  --brand-green: #0B5D36;
+  --brand-green-dark: #084628;
+  --brand-brown: #3B1E0E;
+  --brand-orange: #F28C18;
+  --brand-terracotta: #B83E12;
+  --brand-terracotta-btn: #D65A1A;
+  --brand-pill: #FDEFB8;
+  --brand-cream: #FDF8F1;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--brand-brown);
+  background-color: var(--brand-cream);
+}
+
+.font-display {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+}
+
+.font-serif-brand {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+/* Header SASIO logo gentle overhang shadow */
+.sasio-logo-shadow {
+  filter: drop-shadow(0 3px 8px rgba(59, 30, 14, 0.14));
+}
+
+/* Hero warm-cream readability scrim over the left side of the kitchen scene */
+.hero-cream-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(254, 249, 242, 0.96) 0%,
+    rgba(254, 249, 242, 0.92) 32%,
+    rgba(254, 249, 242, 0.65) 45%,
+    rgba(254, 249, 242, 0.12) 58%,
+    rgba(254, 249, 242, 0) 68%
+  );
+}
+
+@media (max-width: 1023px) {
+  .hero-cream-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(254, 249, 242, 0.96) 0%,
+      rgba(254, 249, 242, 0.92) 55%,
+      rgba(254, 249, 242, 0.72) 100%
+    );
+  }
+}
+
+/* Compact category hero banner scrim (Organic Powders / Millet Products) */
+.product-banner-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(251, 246, 236, 0.97) 0%,
+    rgba(251, 246, 236, 0.93) 34%,
+    rgba(251, 246, 236, 0.58) 44%,
+    rgba(251, 246, 236, 0.08) 54%,
+    rgba(251, 246, 236, 0) 64%
+  );
+}
+
+@media (max-width: 1023px) {
+  .product-banner-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(251, 246, 236, 0.97) 0%,
+      rgba(251, 246, 236, 0.92) 60%,
+      rgba(251, 246, 236, 0.76) 100%
+    );
+  }
+}
+
+.hero-bottom-fade {
+  background: linear-gradient(
+    to bottom,
+    rgba(253, 248, 241, 0) 0%,
+    rgba(253, 248, 241, 0.55) 60%,
+    rgba(253, 248, 241, 0.98) 100%
+  );
+}
+
+/* Soft radial feather on the 3 featured card product visuals so they melt seamlessly into card gradients */
+.card-visual-feather {
+  -webkit-mask-image: radial-gradient(ellipse 76% 76% at 50% 50%, #000 48%, transparent 94%);
+  mask-image: radial-gradient(ellipse 76% 76% at 50% 50%, #000 48%, transparent 94%);
+}
+
+/* Card backgrounds matched to each generated studio image edge color */
+.card-noodles-bg {
+  background: linear-gradient(105deg, #EBEFBC 0%, #EDF3C4 46%, #F2F8D4 100%);
+}
+
+.card-pancakes-bg {
+  background: linear-gradient(105deg, #FCDFBF 0%, #FDE4C8 46%, #FFF0DD 100%);
+}
+
+.card-moringa-bg {
+  background: linear-gradient(105deg, #E8EDC4 0%, #ECF4CA 46%, #F1F8D6 100%);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF3E8;
+}
+::-webkit-scrollbar-thumb {
+  background: #C7B9A5;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0B5D36;
+}
+
+/* Thin cart body scrollbar */
+.cart-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.cart-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cart-scroll::-webkit-scrollbar-thumb {
+  background: #D7CBB8;
+  border-radius: 9999px;
+}
+
+/* Clean custom select without native browser caret */
+.enquiry-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Modal & Drawer backdrop transition helpers */
+.modal-backdrop {
+  transition: opacity 0.22s ease;
+}
+
+.drawer-panel {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Toast notification entrance */
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.toast-animate {
+  animation: toastSlideUp 0.25s ease forwards;
+}
+
+/* =========================================================
+   HOME SCROLL TRANSITIONS & MOTION SYSTEM
+========================================================= */
+
+/* Top scroll progress bar pinned to bottom edge of sticky header */
+header {
+  transition: box-shadow 0.3s ease;
+}
+
+header.header-scrolled {
+  box-shadow: 0 8px 26px rgba(59, 30, 14, 0.09);
+}
+
+#scroll-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #0B5D36 0%, #238E52 55%, #F28C18 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Above-the-fold Hero staggered entrance */
+html.js-motion .hero-enter {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.js-motion.hero-ready .hero-enter {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle GPU hero depth glide on scroll */
+.hero-parallax-img {
+  transform: translate3d(0, 0, 0) scale(1.03);
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+
+/* Featured 3-card strip hover micro-interactions */
+.featured-card-hover img {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-card-hover:hover img {
+  transform: scale(1.05) translateY(-2px);
+}
+
+.featured-card-hover .cta-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.featured-card-hover:hover .cta-arrow {
+  transform: translateX(3px);
+}
+
+/* Scroll-triggered section & card reveals */
+html.js-motion [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.js-motion [data-reveal="fade-up"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+html.js-motion [data-reveal="fade-right"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+html.js-motion [data-reveal="fade-left"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+html.js-motion [data-reveal="scale-up"] {
+  transform: translate3d(0, 18px, 0) scale(0.96);
+}
+
+html.js-motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Dynamic stagger animation when filtering catalog cards */
+@keyframes catalogCardEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.catalog-card-enter {
+  animation: catalogCardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Back-to-top floating pill button visibility */
+#back-to-top-btn.is-shown {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+/* =========================================================
+   UNIFIED OVERLAY, DRAWER, MODAL, SHEET & ACCORDION MOTION
+========================================================= */
+
+/* Backdrop overlay fade */
+.sasio-overlay {
+  opacity: 0;
+  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.sasio-overlay.is-open {
+  opacity: 1;
+}
+
+/* Center modals (#bulk-modal, #quickview-modal) */
+.sasio-modal-panel {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.96);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.sasio-overlay.is-open .sasio-modal-panel {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Top-drop search dialog (#search-modal) */
+.sasio-search-panel {
+  opacity: 0;
+  transform: translate3d(0, -20px, 0) scale(0.97);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+  will-change: transform, opacity;
+}
+
+.sasio-overlay.is-open .sasio-search-panel {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Right slide-in drawers (#cart-panel, #mobile-nav-panel) */
+.sasio-drawer-right {
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.sasio-overlay.is-open .sasio-drawer-right {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Staggered mobile side-menu items */
+.mobile-drawer-item {
+  opacity: 0;
+  transform: translate3d(16px, 0, 0);
+  transition:
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0ms;
+}
+
+.sasio-overlay.is-open .mobile-drawer-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: calc(var(--item-idx, 0) * 35ms + 70ms);
+}
+
+/* Mobile filter bottom sheet -> tablet center dialog (#mobile-filter-modal) */
+.sasio-sheet-panel {
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.sasio-overlay.is-open .sasio-sheet-panel {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (min-width: 640px) {
+  .sasio-sheet-panel {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.96);
+    transition:
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease;
+    will-change: transform, opacity;
+  }
+
+  .sasio-overlay.is-open .sasio-sheet-panel {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Smooth CSS Grid accordions */
+.sasio-accordion-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.sasio-accordion-wrap.is-expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.sasio-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+[data-accordion-chevron] {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Modal inner content swap (form <-> confirmation) */
+@keyframes modalSwapIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.sasio-modal-swap {
+  animation: modalSwapIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect OS reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js-motion .hero-enter,
+  html.js-motion [data-reveal],
+  .catalog-card-enter,
+  .hero-parallax-img,
+  .featured-card-hover img,
+  .featured-card-hover .cta-arrow,
+  .sasio-overlay,
+  .sasio-modal-panel,
+  .sasio-search-panel,
+  .sasio-drawer-right,
+  .sasio-sheet-panel,
+  .mobile-drawer-item,
+  .sasio-accordion-wrap,
+  [data-accordion-chevron],
+  .sasio-modal-swap {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
